@@ -8,12 +8,14 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [previewToken, setPreviewToken] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await api.post('/auth/forgot-password', { email });
+      const res = await api.post('/auth/forgot-password', { email });
+      setPreviewToken(res.data?.data?.resetPreviewToken || '');
       setSent(true);
       toast.success('Reset link sent if account exists');
     } catch {
@@ -37,13 +39,21 @@ export default function ForgotPasswordPage() {
         </div>
 
         {sent ? (
-          <div className="text-center py-6">
+          <div className="text-center py-6 space-y-3">
             <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Mail className="w-7 h-7 text-green-600" />
             </div>
-            <h3 className="font-semibold text-slate-900 mb-2">Check your email</h3>
+            <h3 className="font-semibold text-slate-900">Check your email</h3>
             <p className="text-sm text-slate-500">If an account exists for <strong>{email}</strong>, you'll receive a password reset link.</p>
-            <Link to="/login" className="mt-5 inline-block text-blue-600 font-medium hover:underline text-sm">Back to login</Link>
+            {previewToken && (
+              <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs">
+                <p className="text-blue-800 font-medium mb-1">Dev Preview Link:</p>
+                <Link to={`/reset-password/${previewToken}`} className="text-blue-600 font-semibold underline">
+                  Reset Password Now →
+                </Link>
+              </div>
+            )}
+            <Link to="/login" className="mt-4 inline-block text-blue-600 font-medium hover:underline text-sm">Back to login</Link>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -53,7 +63,7 @@ export default function ForgotPasswordPage() {
                 type="email"
                 required
                 value={email}
-                onChange={e => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-500"
               />

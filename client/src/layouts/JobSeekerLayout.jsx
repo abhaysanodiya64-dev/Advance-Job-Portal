@@ -3,12 +3,14 @@ import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import {
   Briefcase, LayoutDashboard, FileText, Bookmark,
-  User, Bell, LogOut, Menu, X, ClipboardList
+  User, LogOut, Menu, ClipboardList, Sparkles
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import NotificationBell from '../components/NotificationBell';
 
 const navItems = [
   { to: '/jobseeker/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/jobseeker/ai-tools', icon: Sparkles, label: 'AI Career Tools' },
   { to: '/jobseeker/applications', icon: ClipboardList, label: 'Applications' },
   { to: '/jobseeker/saved-jobs', icon: Bookmark, label: 'Saved Jobs' },
   { to: '/jobseeker/resumes', icon: FileText, label: 'My Resumes' },
@@ -115,9 +117,12 @@ export default function JobSeekerLayout() {
             <Menu className="w-5 h-5" />
           </button>
           <div className="hidden lg:block" />
-          <Link to="/jobs" className="text-sm font-medium text-blue-600 hover:underline">
-            Browse Jobs →
-          </Link>
+          <div className="flex items-center gap-3">
+            <NotificationBell />
+            <Link to="/jobs" className="text-sm font-medium text-blue-600 hover:underline">
+              Browse Jobs →
+            </Link>
+          </div>
         </header>
 
         <main className="flex-1 overflow-y-auto p-4 lg:p-6">

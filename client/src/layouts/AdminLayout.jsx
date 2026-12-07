@@ -2,10 +2,11 @@ import { Outlet, Link, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import {
-  Briefcase, LayoutDashboard, Users, List,
-  Building2, Flag, LogOut, Menu, Shield
+  LayoutDashboard, Users, List,
+  Building2, Flag, LogOut, Menu, Shield, Activity
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import NotificationBell from '../components/NotificationBell';
 
 const navItems = [
   { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -13,6 +14,7 @@ const navItems = [
   { to: '/admin/jobs', icon: List, label: 'Jobs' },
   { to: '/admin/companies', icon: Building2, label: 'Companies' },
   { to: '/admin/reports', icon: Flag, label: 'Reports' },
+  { to: '/admin/activity-logs', icon: Activity, label: 'Activity Logs' },
 ];
 
 export default function AdminLayout() {
@@ -103,7 +105,10 @@ export default function AdminLayout() {
             <Menu className="w-5 h-5" />
           </button>
           <div className="hidden lg:block" />
-          <span className="text-sm text-slate-500 font-medium">SmartHire Admin</span>
+          <div className="flex items-center gap-3">
+            <NotificationBell />
+            <span className="text-sm text-slate-500 font-medium">SmartHire Admin</span>
+          </div>
         </header>
 
         <main className="flex-1 overflow-y-auto p-4 lg:p-6">

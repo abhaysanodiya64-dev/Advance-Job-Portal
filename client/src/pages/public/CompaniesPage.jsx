@@ -20,8 +20,8 @@ function CompanyCard({ company }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <h3 className="font-semibold text-slate-900 truncate">{company.name}</h3>
-            {company.verificationStatus === 'verified' && (
-              <span className="text-xs text-blue-600">✓</span>
+            {company.verificationStatus === 'approved' && (
+              <span className="text-xs text-blue-600" title="Verified Company">✓</span>
             )}
           </div>
           <p className="text-sm text-slate-500 truncate">{company.industry}</p>

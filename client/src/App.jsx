@@ -26,6 +26,7 @@ import JSProfile from './pages/jobseeker/Profile';
 import JSApplications from './pages/jobseeker/Applications';
 import JSResumes from './pages/jobseeker/Resumes';
 import JSSavedJobs from './pages/jobseeker/SavedJobs';
+import JSAiTools from './pages/jobseeker/AiTools';
 
 // Recruiter pages
 import RecDashboard from './pages/recruiter/Dashboard';
@@ -40,6 +41,7 @@ import AdminUsers from './pages/admin/Users';
 import AdminJobs from './pages/admin/Jobs';
 import AdminCompanies from './pages/admin/Companies';
 import AdminReports from './pages/admin/Reports';
+import AdminActivityLogs from './pages/admin/ActivityLogs';
 
 // Guards
 const ProtectedRoute = ({ children, role }) => {
@@ -93,6 +95,7 @@ const AppRoutes = () => (
       <Route path="applications" element={<JSApplications />} />
       <Route path="resumes" element={<JSResumes />} />
       <Route path="saved-jobs" element={<JSSavedJobs />} />
+      <Route path="ai-tools" element={<JSAiTools />} />
     </Route>
 
     {/* Recruiter */}
@@ -114,6 +117,7 @@ const AppRoutes = () => (
       <Route path="jobs" element={<AdminJobs />} />
       <Route path="companies" element={<AdminCompanies />} />
       <Route path="reports" element={<AdminReports />} />
+      <Route path="activity-logs" element={<AdminActivityLogs />} />
     </Route>
 
     <Route path="*" element={<Navigate to="/" replace />} />

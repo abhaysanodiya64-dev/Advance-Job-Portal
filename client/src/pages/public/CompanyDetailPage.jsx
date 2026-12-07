@@ -64,7 +64,7 @@ export default function CompanyDetailPage() {
           <div className="flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-2xl font-bold text-slate-900">{company.name}</h1>
-              {company.verificationStatus === 'verified' && (
+              {company.verificationStatus === 'approved' && (
                 <span className="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded-full">✓ Verified</span>
               )}
             </div>

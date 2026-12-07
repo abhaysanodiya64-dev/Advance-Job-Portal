@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 const verifyColors = {
   pending: 'bg-amber-100 text-amber-700',
-  verified: 'bg-green-100 text-green-700',
+  approved: 'bg-green-100 text-green-700',
   rejected: 'bg-red-100 text-red-700',
 };
 
@@ -86,10 +86,10 @@ export default function AdminCompanies() {
                   <td className="px-4 py-3 text-xs text-slate-500">{new Date(company.createdAt).toLocaleDateString()}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-2">
-                      {company.verificationStatus !== 'verified' && (
-                        <button onClick={() => handleVerify(company._id, 'verified')}
+                      {company.verificationStatus !== 'approved' && (
+                        <button onClick={() => handleVerify(company._id, 'approved')}
                           className="inline-flex items-center gap-1 text-xs text-green-600 border border-green-200 hover:bg-green-50 px-2 py-1 rounded-lg">
-                          <CheckCircle className="w-3.5 h-3.5" /> Verify
+                          <CheckCircle className="w-3.5 h-3.5" /> Approve
                         </button>
                       )}
                       {company.verificationStatus !== 'rejected' && (

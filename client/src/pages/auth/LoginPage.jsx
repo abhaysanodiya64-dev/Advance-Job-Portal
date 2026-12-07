@@ -11,11 +11,10 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const performLogin = async (email, password) => {
     setLoading(true);
     try {
-      const user = await login(form.email, form.password);
+      const user = await login(email, password);
       toast.success(`Welcome back, ${user.name.split(' ')[0]}!`);
       if (user.role === 'recruiter') navigate('/recruiter/dashboard');
       else if (user.role === 'admin') navigate('/admin/dashboard');
@@ -26,6 +25,17 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await performLogin(form.email, form.password);
+  };
+
+  const demoAccounts = [
+    { label: 'Job Seeker', email: 'seeker@smarthire.io', color: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' },
+    { label: 'Recruiter', email: 'recruiter@smarthire.io', color: 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100' },
+    { label: 'Admin', email: 'admin@smarthire.io', color: 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100' },
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-4">
@@ -50,7 +60,7 @@ export default function LoginPage() {
               type="email"
               required
               value={form.email}
-              onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
               placeholder="you@example.com"
               className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
@@ -65,7 +75,7 @@ export default function LoginPage() {
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={form.password}
-                onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
+                onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
                 placeholder="Your password"
                 className="w-full border border-slate-200 rounded-xl px-4 py-3 pr-10 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
@@ -87,6 +97,27 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        {/* Demo Quick Login */}
+        <div className="mt-6 pt-5 border-t border-slate-100">
+          <p className="text-xs text-slate-400 text-center mb-2.5">Quick Demo Sign-In (Password@123)</p>
+          <div className="grid grid-cols-3 gap-2">
+            {demoAccounts.map((d) => (
+              <button
+                key={d.email}
+                type="button"
+                disabled={loading}
+                onClick={() => {
+                  setForm({ email: d.email, password: 'Password@123' });
+                  performLogin(d.email, 'Password@123');
+                }}
+                className={`text-xs font-semibold py-2 px-2 rounded-lg border transition-colors ${d.color}`}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <p className="text-center text-sm text-slate-500 mt-5">
           Don't have an account?{' '}

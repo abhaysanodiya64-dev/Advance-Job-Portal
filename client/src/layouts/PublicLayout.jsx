@@ -1,7 +1,8 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Menu, X, Briefcase, ChevronDown, Bell, User, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Briefcase, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-react';
+import NotificationBell from '../components/NotificationBell';
 import toast from 'react-hot-toast';
 
 export default function PublicLayout() {
@@ -64,6 +65,7 @@ export default function PublicLayout() {
 
             {/* Right side */}
             <div className="hidden md:flex items-center gap-3">
+              {user && <NotificationBell />}
               {user ? (
                 <div className="relative">
                   <button

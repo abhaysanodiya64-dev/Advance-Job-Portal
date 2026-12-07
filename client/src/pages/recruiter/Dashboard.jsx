@@ -158,12 +158,18 @@ export default function RecruiterDashboard() {
               <div key={interview._id} className="p-3 bg-purple-50 rounded-lg flex items-center justify-between gap-3 flex-wrap">
                 <div>
                   <p className="text-sm font-semibold text-slate-900">{interview.candidate?.name}</p>
-                  <p className="text-xs text-slate-500">{interview.job?.title} · {new Date(interview.scheduledAt).toLocaleDateString()}</p>
+                  <p className="text-xs text-slate-500">
+                    {interview.job?.title} · {interview.round} ({interview.mode}) · {new Date(interview.scheduledAt).toLocaleString()}
+                  </p>
                 </div>
-                {interview.meetLink && (
-                  <a href={interview.meetLink} target="_blank" rel="noopener noreferrer" className="text-xs text-purple-600 font-medium hover:underline">
-                    Join Meeting
-                  </a>
+                {interview.meetingLinkOrLocation && (
+                  interview.meetingLinkOrLocation.startsWith('http') ? (
+                    <a href={interview.meetingLinkOrLocation} target="_blank" rel="noopener noreferrer" className="text-xs text-purple-600 font-medium hover:underline">
+                      Join Meeting
+                    </a>
+                  ) : (
+                    <span className="text-xs text-slate-600">📍 {interview.meetingLinkOrLocation}</span>
+                  )
                 )}
               </div>
             ))}
